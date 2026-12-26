@@ -85,7 +85,7 @@ Not covered: backlinks, keyword rankings, Google Search Console or analytics dat
 
 **Does it work on any website?** Any public website, within robots.txt. A site that blocks crawlers will say so in the report.
 
-**How long does an audit take?** A small site usually takes a few minutes, a 500-page audit 20 to 60 minutes. It keeps running if you close the chat, and you get an email when it is done.
+**How long does an audit take?** A small site usually takes a few minutes, a 500-page audit less than an hour. It keeps running if you close the chat, and you get an email when it is done.
 
 ## Free SEO tools and fix guides
 
