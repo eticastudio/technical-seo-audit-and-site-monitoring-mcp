@@ -2,7 +2,7 @@
 """
 LibreCrawl MCP Server
 Wraps LibreCrawl REST API as Claude MCP tools for full-site SEO auditing.
-Source: https://github.com/adityaarsharma/librecrawl-mcp
+Source: https://github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp
 """
 
 import os
@@ -834,7 +834,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
     def sep():          lines.append("\n---\n")
 
     # Header
-    lines.append(f"# SEO Audit Report — {domain}")
+    lines.append(f"# SEO Audit Report: {domain}")
     lines.append(f"**Generated:** {now}  |  **Crawl ID:** {crawl_id}  |  **Pages:** {total}\n")
     sep()
 
@@ -848,7 +848,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
         sitemap_total      = completeness.get("sitemap_total") or 0
         sitemap_only_count = completeness.get("sitemap_only_count") or 0
         coverage_pct       = completeness.get("sitemap_coverage_pct")
-        lines.append("> ## ⚠️ Partial Coverage — Numbers Below Are Sample-Based")
+        lines.append("> ## ⚠️ Partial Coverage: Numbers Below Are Sample-Based")
         lines.append(">")
         lines.append(f"> This audit covered **{total} pages** of the site, "
                      "not the full domain. The counts in the **Summary** "
@@ -912,15 +912,15 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
         ext_redir  = els.get("redirect_count", 0) or 0
         ext_skip   = els.get("skipped_total", els.get("skipped_non_http", 0)) or 0
         lines.append(f"| **External links audited** | **{ext_total}** | |")
-        lines.append(f"| External links — broken (4xx/5xx/timeout/DNS/SSL) | {ext_broken} | {'✅' if not ext_broken else '🔴'} |")
-        lines.append(f"| External links — followed redirect (3xx) | {ext_redir} | {'✅' if not ext_redir else '⚠️'} |")
-        lines.append(f"| External links — skipped (mailto/tel/javascript) | {ext_skip} | |")
+        lines.append(f"| External links: broken (4xx/5xx/timeout/DNS/SSL) | {ext_broken} | {'✅' if not ext_broken else '🔴'} |")
+        lines.append(f"| External links: followed redirect (3xx) | {ext_redir} | {'✅' if not ext_redir else '⚠️'} |")
+        lines.append(f"| External links: skipped (mailto/tel/javascript) | {ext_skip} | |")
 
     lines.append("")
     sep()
 
     # ── CRITICAL ──────────────────────────────────────────────────────────────
-    h(2, "🔴 Critical — Fix First")
+    h(2, "🔴 Critical: Fix First")
 
     # v2.0.2 — broken external links surfaced in the Critical section.
     # Pulled from `top_broken` in the external-links summary (already capped
@@ -944,7 +944,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
             anchor = (row.get("anchor") or "—")[:40].replace("|", " ")
             lines.append(f"| `{tgt}` | {sc} ({cls}) | `{src}` | {anchor} |")
         if len(top) > 25:
-            lines.append(f"\n*…and {len(top)-25} more — see `<domain>-<ts>.external-links.csv` for the full list.*")
+            lines.append(f"\n*…and {len(top)-25} more: see `<domain>-<ts>.external-links.csv` for the full list.*")
         lines.append("")
 
     # Broken pages with source
@@ -1001,7 +1001,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
     sep()
 
     # ── WARNINGS ──────────────────────────────────────────────────────────────
-    h(2, "⚠️ Warnings — High Impact")
+    h(2, "⚠️ Warnings: High Impact")
 
     # Missing meta descriptions
     if missing_meta:
@@ -1025,7 +1025,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # Meta too long
     if long_meta:
-        h(3, f"Meta Description Too Long — over 160 chars ({len(long_meta)} pages)")
+        h(3, f"Meta Description Too Long: over 160 chars ({len(long_meta)} pages)")
         lines.append("> **Fix:** Shorten to 120–155 chars. Google truncates longer descriptions with '…'\n")
         lines.append("| URL | Length | Preview |")
         lines.append("|-----|--------|---------|")
@@ -1035,7 +1035,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # Meta too short
     if short_meta:
-        h(3, f"Meta Description Too Short — under 70 chars ({len(short_meta)} pages)")
+        h(3, f"Meta Description Too Short: under 70 chars ({len(short_meta)} pages)")
         lines.append("> **Fix:** Expand to 120–155 chars. Short descriptions leave SERP real estate empty.\n")
         lines.append("| URL | Length | Current |")
         lines.append("|-----|--------|---------|")
@@ -1055,7 +1055,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # Long titles
     if long_title:
-        h(3, f"Title Too Long — over 60 chars ({len(long_title)} pages)")
+        h(3, f"Title Too Long: over 60 chars ({len(long_title)} pages)")
         lines.append("> **Fix:** Shorten to 50–60 chars. Google truncates anything longer.\n")
         lines.append("| URL | Title (truncated) | Length |")
         lines.append("|-----|-------------------|--------|")
@@ -1067,7 +1067,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # Short titles
     if short_title:
-        h(3, f"Title Too Short — under 30 chars ({len(short_title)} pages)")
+        h(3, f"Title Too Short: under 30 chars ({len(short_title)} pages)")
         lines.append("> **Fix:** Expand to 50–60 chars. Include the primary keyword.\n")
         lines.append("| URL | Title | Length |")
         lines.append("|-----|-------|--------|")
@@ -1087,7 +1087,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # Thin content
     if thin_content:
-        h(3, f"Thin Content — under 300 words ({len(thin_content)} pages)")
+        h(3, f"Thin Content: under 300 words ({len(thin_content)} pages)")
         lines.append("> **Fix:** Expand with useful content, or add `noindex` if it's a utility/pagination page.\n")
         lines.append("| URL | Words |")
         lines.append("|-----|-------|")
@@ -1097,7 +1097,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # Slow pages
     if slow_pages:
-        h(3, f"Slow Server Response — over 3s ({len(slow_pages)} pages)")
+        h(3, f"Slow Server Response: over 3s ({len(slow_pages)} pages)")
         lines.append("> **Fix:** Check server caching, image optimisation, and plugin bloat. Target <1s TTFB.\n")
         lines.append("| URL | Response Time |")
         lines.append("|-----|--------------|")
@@ -1132,7 +1132,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
     if non_self_canonical:
         h(3, f"Pages Canonicalized to Other URLs ({len(non_self_canonical)})")
         lines.append("> These pages signal to Google: 'don't index me, index this other URL instead.' "
-                     "Verify this is intentional — if not, update the canonical.\n")
+                     "Verify this is intentional. If not, update the canonical.\n")
         lines.append("| Page | Canonical Points To |")
         lines.append("|------|---------------------|")
         for url, canonical in non_self_canonical[:20]:
@@ -1154,7 +1154,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
         lines.append("")
 
     if long_urls:
-        h(3, f"URL Too Long — over 115 chars ({len(long_urls)} pages)")
+        h(3, f"URL Too Long: over 115 chars ({len(long_urls)} pages)")
         lines.append("> **Fix:** Shorten slugs. Long URLs are harder to share and may signal keyword stuffing.\n")
         lines.append("| URL | Length |")
         lines.append("|-----|--------|")
@@ -1170,7 +1170,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
         lines.append("")
 
     if deep_pages:
-        h(3, f"Pages Too Deep — depth > 4 ({len(deep_pages)} pages)")
+        h(3, f"Pages Too Deep: depth > 4 ({len(deep_pages)} pages)")
         lines.append("> **Fix:** Restructure navigation so important pages are reachable in ≤3 clicks from homepage.\n")
         lines.append("| URL | Depth |")
         lines.append("|-----|-------|")
@@ -1210,7 +1210,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
             lines.append("")
 
         if not sitemap.get("found"):
-            lines.append(f"> ⚠️ **No sitemap found** — submit one to GSC at {base_url}/sitemap.xml\n")
+            lines.append(f"> ⚠️ **No sitemap found.** Submit one to GSC at {base_url}/sitemap.xml\n")
 
         www_warning = www_r.get("warning")
         if www_warning:
@@ -1264,7 +1264,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
             h(3, f"Broken Images ({len(broken_img_pages)} pages)")
             lines.append("> **Fix:** Upload missing images or update src URLs.\n")
             for url, count, samples in broken_img_pages[:15]:
-                lines.append(f"**{url}** — {count} broken image(s)")
+                lines.append(f"**{url}**: {count} broken image(s)")
                 for img in samples[:3]:
                     src = img.get("src") or img if isinstance(img, str) else str(img)
                     li(f"`{src}`")
@@ -1274,7 +1274,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
     # ── Noindex pages ─────────────────────────────────────────────────────────
     if noindex_pages:
         h(2, f"🚫 Noindex Pages ({len(noindex_pages)})")
-        lines.append("> Review each — noindex intentionally hides a page from Google. "
+        lines.append("> Review each: noindex intentionally hides a page from Google. "
                      "Accidental noindex on important pages = invisible to search.\n")
         lines.append("| URL | Robots Meta |")
         lines.append("|-----|------------|")
@@ -1287,7 +1287,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # ── Orphan pages ─────────────────────────────────────────────────────────
     if orphan_pages:
-        h(2, f"👻 Orphan Pages — No Inbound Links ({len(orphan_pages)})")
+        h(2, f"👻 Orphan Pages: No Inbound Links ({len(orphan_pages)})")
         lines.append("> These pages have zero internal links pointing to them. "
                      "Google rarely discovers or ranks pages it can't reach via internal linking.\n")
         lines.append("> **Fix:** Add internal links from relevant pages, or noindex if they're utility pages.\n")
@@ -1300,7 +1300,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
 
     # ── Redirect chains ───────────────────────────────────────────────────────
     if redirect_chains:
-        h(2, f"⛓️ Redirect Chains — More Than 1 Hop ({len(redirect_chains)})")
+        h(2, f"⛓️ Redirect Chains: More Than 1 Hop ({len(redirect_chains)})")
         lines.append("> **Fix:** Redirect directly to the final URL. Each extra hop wastes crawl budget and loses link equity.\n")
         lines.append("| Final URL | Chain Length | Chain |")
         lines.append("|-----------|-------------|-------|")
@@ -1335,7 +1335,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
     # ── Hreflang ─────────────────────────────────────────────────────────────
     if hreflang_pages:
         h(2, f"🌍 Hreflang ({len(hreflang_pages)} pages declare it)")
-        lines.append("> Pages using hreflang — verify each language variant has a reciprocal return tag.\n")
+        lines.append("> Pages using hreflang: verify each language variant has a reciprocal return tag.\n")
         lang_count = defaultdict(int)
         for url, tags in hreflang_pages:
             for tag in (tags if isinstance(tags, list) else []):
@@ -1390,7 +1390,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
             lines.append("")
             if pages_no_ga4 and analytics_tool_count.get("ga4_id"):
                 h(3, f"Pages Missing GA4 ({len(pages_no_ga4)})")
-                lines.append("> **Fix:** Ensure GA4 fires on every page — check tag triggers in GTM.\n")
+                lines.append("> **Fix:** Ensure GA4 fires on every page. Check tag triggers in GTM.\n")
                 for url in pages_no_ga4[:15]:
                     li(f"`{url}`")
                 lines.append("")
@@ -1441,10 +1441,10 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
                 li(f"`{url}`")
             lines.append("")
         if pages_heading_rich:
-            h(3, f"Unusually High H2 Count — over 10 ({len(pages_heading_rich)} pages)")
+            h(3, f"Unusually High H2 Count: over 10 ({len(pages_heading_rich)} pages)")
             lines.append("> Review: many H2s on one page can dilute keyword focus.\n")
             for url, count in sorted(pages_heading_rich, key=lambda x: -x[1])[:10]:
-                li(f"`{url}` — {count} H2s")
+                li(f"`{url}`: {count} H2s")
             lines.append("")
         sep()
 
@@ -1516,7 +1516,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
         (redirect_chains,  f"Collapse {len(redirect_chains)} redirect chains to single hops"),
         (missing_viewport, f"Add viewport meta to {len(missing_viewport)} pages"),
         (missing_og_pages, f"Add OG tags to {len(missing_og_pages)} pages"),
-        (noindex_pages,    f"Review {len(noindex_pages)} noindex pages — verify intentional"),
+        (noindex_pages,    f"Review {len(noindex_pages)} noindex pages: verify intentional"),
         (uppercase_urls,   f"Lowercase {len(uppercase_urls)} URLs with uppercase characters"),
         (long_urls,        f"Shorten {len(long_urls)} URLs over 115 chars"),
         (deep_pages,       f"Improve crawlability: {len(deep_pages)} pages at depth >4"),
@@ -1527,7 +1527,7 @@ def _build_report(pages: list, base_url: str, crawl_id: int,
             priority += 1
 
     lines.append("")
-    lines.append(f"---\n*Generated by [librecrawl-mcp](https://github.com/adityaarsharma/librecrawl-mcp)*")
+    lines.append(f"---\n*Generated by [Sitewalk](https://github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp), powered by [LibreCrawl](https://github.com/PhialsBasement/LibreCrawl)*")
 
     return "\n".join(lines)
 
@@ -3723,7 +3723,7 @@ def librecrawl_audit_pdf(report_path: str, base_url: str = "") -> dict:
     branded PDF.
 
     The PDF is rendered with WeasyPrint using the LibreCrawl MCP branded
-    template (Aditya Sharma footer, accent #2563eb, sans-serif body) and
+    template (Sitewalk and LibreCrawl footer, coral accent, sans-serif body) and
     written next to the input .md as <domain>-<ts>.pdf.
 
     USE THIS when:
@@ -4149,8 +4149,8 @@ def librecrawl_audit_zip(session_id: str, auto_cleanup: bool = False) -> dict:
     with _zf.ZipFile(buf, "w", compression=_zf.ZIP_DEFLATED, compresslevel=6) as zf:
         url = s.get("url", "")
         summary_lines = [
-            "LibreCrawl MCP — Audit Bundle",
-            "github.com/adityaarsharma/librecrawl-technical-seo-audit-mcp",
+            "Sitewalk audit files (powered by LibreCrawl)",
+            "github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp",
             "",
             f"Site:        {url}",
             f"Session ID:  {session_id}",

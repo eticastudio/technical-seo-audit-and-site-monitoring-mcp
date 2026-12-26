@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/assets/sitewalk-logo.png" alt="Sitewalk logo" width="96" height="96">
+<img src="docs/assets/sitewalk-banner.png" alt="Sitewalk: open-source technical SEO audit for ChatGPT and AI agents. A small robot with a lantern walks along a path of web pages and finds a broken one." width="100%">
 
 # Sitewalk: Technical SEO Audit & Monitoring for AI Agents (Claude, ChatGPT)
 
@@ -17,7 +17,7 @@
 <a href="#two-ways-to-use-it"><img alt="ChatGPT or self-host?" src="https://img.shields.io/badge/ChatGPT%20or%20self--host%3F-6B7280?style=flat-square"></a>
 <a href="#what-is-mcp"><img alt="What is MCP?" src="https://img.shields.io/badge/What%20is%20MCP%3F-6B7280?style=flat-square"></a>
 <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue?style=flat-square"></a>
-<a href="https://github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/adityaarsharma/technical-seo-audit-and-site-monitoring-mcp?style=flat-square&color=brightgreen"></a>
+<a href="https://github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/eticastudio/technical-seo-audit-and-site-monitoring-mcp?style=flat-square&color=brightgreen"></a>
 <a href="https://github.com/PhialsBasement/LibreCrawl"><img alt="Powered by LibreCrawl" src="https://img.shields.io/badge/powered%20by-LibreCrawl-7C3AED?style=flat-square"></a>
 </p>
 
@@ -26,6 +26,10 @@
 ---
 
 Sitewalk crawls your site the way a search engine bot does and gives you the technical SEO problems ranked by impact, each with a plain fix, a site health score out of 100, and a report you can send to a client or developer.
+
+<a href="https://sitewalkseo.com/report/?sample=1"><img src="docs/assets/sample-report.png" alt="Sitewalk sample report: problems sorted into fix first, next and minor, with the pages affected and the size of each job" width="100%"></a>
+
+This is the hosted report with sample data. [Open the sample report](https://sitewalkseo.com/report/?sample=1).
 
 ## See how it works (90 seconds)
 
@@ -158,7 +162,7 @@ Then ask: `Audit https://yoursite.com for technical SEO problems`.
 
 ## Self-hosted details
 
-- 30+ checks per audit (self-hosted) (broken links, redirects, canonicals, titles and descriptions, headings, schema, images, hreflang, sitemap gaps, and more). Full list and the nine report files: [docs/CHECKS.md](docs/CHECKS.md).
+- 30+ checks per audit (broken links, redirects, canonicals, titles and descriptions, headings, schema, images, hreflang, sitemap gaps, and more). Full list and the nine report files: [docs/CHECKS.md](docs/CHECKS.md).
 - A branded PDF, a Markdown copy and CSVs, zipped in `./reports`.
 - Chunked crawling that does not time out, WAF challenge detection, and a crawl delay that adapts to the site.
 - 38 MCP tools: [docs/TOOLS.md](docs/TOOLS.md).
@@ -173,6 +177,15 @@ Then ask: `Audit https://yoursite.com for technical SEO problems`.
 | [Checks](docs/CHECKS.md) | The 30+ checks and the report files |
 | [Architecture](docs/ARCHITECTURE.md) | How the pieces fit |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Common errors and fixes |
+| [Changelog](CHANGELOG.md) | What changed in each version |
+
+## Help make it better
+
+If Sitewalk found a problem on your site, a star helps other people find it.
+
+- Something broke, or a check is missing? [Open an issue](https://github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp/issues/new/choose).
+- Want to fix it yourself? Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+- Found a security problem? Please report it privately: [SECURITY.md](SECURITY.md).
 
 ## Releases
 
@@ -182,4 +195,4 @@ Every change to the code that lands on `main` is tested and published as a new [
 
 Code is MIT: see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Built on [LibreCrawl](https://github.com/PhialsBasement/LibreCrawl) (MIT), [FastMCP](https://github.com/jlowin/fastmcp) and [WeasyPrint](https://weasyprint.org/). No telemetry.
 
-Built by [Aditya Sharma](https://adityaarsharma.com).
+Brought to you by [Etica](https://etica.build/).

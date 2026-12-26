@@ -18,7 +18,7 @@ flowchart TD
         B --> P
         B --> E
     end
-    E -->|HTTP :5080| F["LibreCrawl Flask backend - single-tenant"]
+    E -->|HTTP, port 5000 in Docker or 5080 by hand| F["LibreCrawl Flask backend - single-tenant"]
 ```
 
 ## Components

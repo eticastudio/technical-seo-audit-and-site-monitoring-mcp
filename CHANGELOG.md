@@ -2,14 +2,20 @@
 
 ## [Unreleased]
 
+### Fixed
+- The Docker engine image now installs `libatomic1`. Without it the Chromium download failed quietly during the build, so pages that need JavaScript were never rendered. Run `./setup.sh --update` to get it.
+
+### Changed
+- The PDF footer, the Markdown report, the zip summary and the crawler's user agent now point to this repository's current address. LibreCrawl is still credited on every page of the PDF.
+
 ### Docs
-- README now leads with the benefit: ask ChatGPT for an SEO audit, a hosted-versus-self-hosted table, a 60-second start, example prompts and common questions. Issue templates added.
+- New README banner and a picture of the report. New CONTRIBUTING, SECURITY and pull request guides.
+- Troubleshooting covers the errors people hit on older installs, and which port belongs to what inside Docker.
 
 ### Hosted service (sitewalkseo.com)
 
-This repository is the self-hosted crawler. The hosted service runs separate code, so the items below do not change anything you run from this repo. They are listed so the hosted roadmap in the README matches what is live.
+This repository is the self-hosted crawler. The hosted service runs separate code, so the items below do not change anything you run from this repo. They are listed so you can see what the hosted version does today.
 
-Live:
 - AI-search readiness checks: llms.txt, access rules for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended and CCBot, AI-bot blocks by header, and answer-structure signals. The report ends with a short written read of the site.
 - Structured-data inventory: every type found, per template, with expected types missing for that template, `@id` integrity, repeated and conflicting markup, and required and recommended properties for more types.
 - Health trend: for a signed-in owner's repeat audits of one site, health across up to 12 audits and what changed.
@@ -17,15 +23,13 @@ Live:
 - Crawl scope: audit one folder, with up to 10 exclude patterns. A scoped audit is marked partial, so whole-site checks do not run, and it is compared only with audits of the same scope.
 - JavaScript rendering for Pro audits: the home page and pages that look like empty app shells are rendered in a headless browser (up to 100 pages per audit), and the report flags content that only appears after scripts run. Other audits read the HTML the server sends.
 - Core Web Vitals on a three-page sample through the PageSpeed Insights API, with a daily cap and a 24-hour cache. If Google does not answer, the report says the check did not run.
+- Scheduled monitoring: a site is checked again on a schedule and its owner gets an email when a new serious problem appears.
 - A waiting line that shows your place in the queue and a live count of pages found, instead of a timer.
-
-Built, switched off until a decision exists:
-- Scheduled weekly or monthly re-crawls.
 
 ## [2.4.0] - 2026-10-22
 
 ### Added
-- Sitewalk plugin for Claude Code and Cursor (`plugins/sitewalk/`). It connects the hosted Sitewalk server at `https://audit.adityaarsharma.com/mcp` and ships the `seo-growth` skill plus `seo-growth-agent`: audit, rank the fixes by impact, write a stack-specific fix plan, re-check after you ship.
+- Sitewalk plugin for Claude Code and Cursor (`plugins/sitewalk/`). It connects the hosted Sitewalk server and ships the `seo-growth` skill plus `seo-growth-agent`: audit, rank the fixes by impact, write a stack-specific fix plan, re-check after you ship.
 - Marketplace manifests for Claude Code (`.claude-plugin/marketplace.json`) and Cursor (`.cursor-plugin/marketplace.json`). Install with `/plugin marketplace add adityaarsharma/technical-seo-audit-and-site-monitoring-mcp`.
 - README: the ChatGPT plugin link, hosted connection steps for Cursor, Claude Code and any MCP client, and a hosted vs self-hosted comparison.
 
