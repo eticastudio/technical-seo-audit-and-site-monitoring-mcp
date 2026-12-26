@@ -3,7 +3,7 @@
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        git ca-certificates \
+        git ca-certificates libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Pin to a branch/tag/commit at build time: --build-arg LIBRECRAWL_REF=<ref>

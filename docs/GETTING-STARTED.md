@@ -14,7 +14,7 @@ This guide takes you from nothing to a finished SEO audit zip. Pick an install p
 
 ## Install
 
-The server is a thin MCP wrapper (`server.py`) that drives a separate **LibreCrawl** engine. However you install, you end up with two things running: the engine on port `5080` and the MCP on port `5081`.
+The server is a thin MCP wrapper (`server.py`) that drives a separate **LibreCrawl** engine. However you install, you end up with two things running: the engine and the MCP server. You only connect to the MCP server, on port `5081`. In Docker the engine stays private to the containers. If you run it by hand, it uses port `5080`.
 
 ### Option A - guided setup (Docker)
 

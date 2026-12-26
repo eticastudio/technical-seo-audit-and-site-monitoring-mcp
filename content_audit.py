@@ -269,7 +269,7 @@ async def _fetch_one(url: str, client: httpx.AsyncClient,
     try:
         r = await client.get(url, timeout=timeout_s, follow_redirects=True,
                               headers={
-                                  "User-Agent": "LibreCrawl-MCP/1.5 (Content Audit; +https://github.com/adityaarsharma/librecrawl-mcp)",
+                                  "User-Agent": "LibreCrawl-MCP/1.5 (Content Audit; +https://github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp)",
                                   "Accept": "text/html,*/*;q=0.5",
                               })
         if r.status_code >= 400:

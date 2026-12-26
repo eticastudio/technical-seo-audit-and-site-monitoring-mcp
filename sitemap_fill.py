@@ -35,7 +35,7 @@ import httpx
 from url_guard import BlockedURL, guarded_async_client
 
 
-USER_AGENT = "LibreCrawl-MCP/1.6 (Sitemap-Fill; +https://github.com/adityaarsharma/librecrawl-mcp)"
+USER_AGENT = "LibreCrawl-MCP/1.6 (Sitemap-Fill; +https://github.com/eticastudio/technical-seo-audit-and-site-monitoring-mcp)"
 
 
 class _SEOExtractor(HTMLParser):
